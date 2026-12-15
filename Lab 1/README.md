@@ -111,7 +111,7 @@ itself. And the deliberate miss from panel 5 has to be in the final cut, because
 that searches the wrong place and is corrected demonstrates attention in a way that a light
 which is simply on cannot.
 
-*TODO — add the classmates' names or repo links if you want the credit to be specific.*
+The three classmates were Rohil Saraf, Max Corkran and Gabriela Yaulli.
 
 ## Part B. Act out the Interaction
 
@@ -235,7 +235,7 @@ the recordings jointly with Dylan, and have carried the project alone since he l
 - Dylan passed the project to me when he dropped the class. Everything from that point —
   the write-up on this page, the framing and light-level analysis in Part B, the feedback
   round, and the Part 2 remix design — is mine.
-- **Three classmates** gave the feedback recorded in Part A.
+- **Three classmates**, Rohil Saraf, Max Corkran and Gabriela Yaulli, gave the feedback recorded in Part A.
 
 **AI contributions.** I used Claude (Anthropic's Claude Code) to assemble this write-up
 from the handover notes and the media in this folder, to read and tabulate the hand-drawn
@@ -255,7 +255,7 @@ they could not tell what it did.
 
 ## Prep
 
-**Who were the other groups you kibitzed with?** *TODO — add links to their project pages.*
+**Who were the other groups you kibitzed with?** The same three classmates who gave me feedback: [Rohil Saraf](https://github.com/rohilsaraf97/Interactive-Lab-Hub/blob/Fall2026/Lab%201/README.md), Max Corkran and [Gabriela Yaulli](https://github.com/cgyh98/Interactive-Lab-Hub/blob/Fall2026/Lab%201/README.md).
 
 **Summarize the feedback you got from your partners here.** I showed the cardboard scanner and
 the two recordings to three classmates (more detail in Part A). The main points:
