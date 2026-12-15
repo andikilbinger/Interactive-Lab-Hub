@@ -1,0 +1,21 @@
+# Starts Back Saver when the Pi boots, so it runs from the power bank with no laptop.
+# Installed by install_service.sh. Live log: journalctl -u backsaver -f
+# After boot it waits 20 s (time to put the harness on), says "Sit up straight.",
+# calibrates for 3 s and says "Start."
+[Unit]
+Description=Back Saver posture coach (IDD final project)
+After=sound.target
+# the Lab 2 IP screen would fight over the PiTFT
+Conflicts=piscreen.service
+
+[Service]
+User=pi
+WorkingDirectory=/home/pi/Interactive-Lab-Hub/Final Project
+# XDG_RUNTIME_DIR lets aplay reach pi's PipeWire session (the USB speaker)
+Environment=LANG=C.UTF-8 LC_ALL=C.UTF-8 PYTHONIOENCODING=utf-8 XDG_RUNTIME_DIR=/run/user/1000
+ExecStart="/home/pi/Interactive-Lab-Hub/Lab 4/.venv/bin/python" -u backsaver.py --untethered --start-delay 20
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

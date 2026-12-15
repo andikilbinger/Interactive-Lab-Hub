@@ -1,0 +1,8 @@
+# Generated from the code's imports; to be replaced by pip freeze from the Pi's venv.
+adafruit-blinka                     # board, digitalio
+adafruit-circuitpython-lsm6ds       # IMU
+adafruit-circuitpython-ssd1306      # wrist OLED
+adafruit-circuitpython-framebuf     # needed by the SSD1306 driver
+adafruit-circuitpython-rgb-display  # Mini PiTFT (ST7789)
+pillow                              # drawing the screens
+smbus2                              # Modulino Vibro, Qwiic Button, bus scan

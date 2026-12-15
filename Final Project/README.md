@@ -111,7 +111,7 @@ The first concept was a communication tool between patient and dentist. During t
 
 - **Patient side:** 1 squeeze = pause, squeeze and hold = pain, 2 quick squeezes = "I'm OK." Between signals the handheld's LED pulsed slowly to pace breathing.
 - **Dentist side:** a light and screen near the operating light turned amber, red or green with a chime. The dentist confirmed hands-free with a foot pedal (a second Qwiic Button), and the patient got a confirmation back.
-- **Code:** [`chairside.py`](chairside.py) implemented the squeeze patterns, the dentist display and the log.
+- **Code:** [`chairside.py`](v1_code/chairside.py) implemented the squeeze patterns, the dentist display and the log.
 
 **Why I dropped it.** While building it, I realized I was solving a problem that isn't really there. In most treatments, the patient raising a hand works well enough. That fits the background research: patient signal devices have existed as patents for decades (for example a squeeze handgrip with alarm buttons from 1989), and none of them replaced the raised hand.
 
@@ -225,14 +225,12 @@ Power bank ──USB-C──> Raspberry Pi 5 + Mini PiTFT
                     OLED SSD1306         (wrist)
 ```
 
-<!-- TODO: confirm the exact chain order (where the button sits) and how the chain connects to the Pi (PiTFT Qwiic port, or Qwiic-to-Dupont on header pins 1/3/5/6) -->
-
 | Device | I2C address |
 | --- | --- |
 | IMU (LSM6DS3TR-C) | 0x6A |
 | OLED (SSD1306) | 0x3C |
-| Modulino Vibro | <!-- TODO --> |
-| Green Qwiic Button | <!-- TODO --> |
+| Modulino Vibro | 0x38 (from the Dec 7 i2cdetect scan) |
+| Green Qwiic Button | 0x6F (from the Dec 7 i2cdetect scan) |
 
 OLED wiring from the Qwiic-to-Dupont adapter: black → GND, red → VCC, yellow → SCL, blue → SDA.
 
@@ -240,16 +238,14 @@ Check the bus with `i2cdetect -y 1`; every address above should appear.
 
 ### Software setup (fresh Raspberry Pi OS)
 
-<!-- TODO: verify these steps against the Pi -->
-
 1. Enable I2C (and SPI for the optional PiTFT): `sudo raspi-config` → Interface Options.
 2. Connect the Pi to your network. The USB-C port on a laptop only supplies power; use Ethernet or Wi-Fi to reach it with `ssh pi@raspberrypi.local`. A VPN on your laptop can block the connection, which makes the Pi look crashed.
 3. Clone this repo and go to `Final Project/`.
-4. Create a virtual environment and install the packages: `python -m venv venv && source venv/bin/activate && pip install -r requirements.txt`
-5. Optional, for voice: download the Piper voice `en_US-lessac-medium` (cached in `~/.cache/backsaver`) and plug in a USB speaker.
-6. Check every output with `python test_outputs.py`.
+4. Create a virtual environment and install the packages: `python -m venv --system-site-packages ~/venv && source ~/venv/bin/activate && pip install -r requirements.txt`. `run.sh` uses the Lab 4 venv (`~/Interactive-Lab-Hub/Lab 4/.venv`) if it exists, otherwise `~/venv`. `backsaver.service` expects the repo at `/home/pi/Interactive-Lab-Hub` and the Lab 4 venv; edit its `WorkingDirectory` and `ExecStart` lines if yours are elsewhere.
+5. Optional, for voice: plug in a USB speaker. The code uses the Piper voice from Lab 5 (`~/Interactive-Lab-Hub/Lab 5/.venv/bin/piper` with `Lab 5/voices/en_US-lessac-medium.onnx`), falls back to `espeak-ng`, and otherwise plays tones. The spoken prompts are cached in `~/.cache/backsaver`.
+6. Check the bus and the outputs with `python test_outputs.py`: it lists the I2C devices, buzzes the Vibro at three strengths and shows the OLED screens.
 7. Run it once by hand with `./run.sh`.
-8. Install the boot service with `./install_service.sh`, which sets up `backsaver.service`. From then on it starts whenever the Pi boots on the power bank.
+8. Install the boot service with `./install_service.sh`, which sets up `backsaver.service`. From then on it starts whenever the Pi boots on the power bank. It also turns off the Lab 2 IP-screen service (`piscreen.service`) if you have it, because both use the PiTFT; `./install_service.sh --remove` undoes this.
 
 ### Files
 
@@ -257,14 +253,14 @@ Check the bus with `i2cdetect -y 1`; every address above should appear.
 | --- | --- |
 | `backsaver.py` | Main program: calibration, posture logic, buzz / OLED / button / optional voice, log |
 | `run.sh` | Starts Back Saver with the right environment |
-| `test_outputs.py` | Tests each output (vibration, OLED, button, sound) on its own |
+| `test_outputs.py` | Lists the I2C devices, then tests the vibration and the OLED on their own |
 | `backsaver.service` | systemd service that starts Back Saver on boot |
 | `install_service.sh` | Installs and enables the service |
-| `requirements.txt` | Python packages <!-- TODO: generate with pip freeze --> |
-| `chairside.py` | Code from the first concept, Chairside Signal |
+| `requirements.txt` | Python packages |
+| `v1_code/backsaver.py` | Version 1 (PiTFT + speaker), as shown at the functional check-off |
+| `v1_code/chairside.py` | Code from the first concept, Chairside Signal |
 | `media/` | Photos and videos |
-
-> **Code status:** `v1_code/` holds the v1 `backsaver.py` (PiTFT + speaker) and the dropped `chairside.py`. The v2 files listed above (`backsaver.py` with Vibro/OLED/button, `run.sh`, `test_outputs.py`, `backsaver.service`, `install_service.sh`, `requirements.txt`) live on the Pi and are being added from it.
+| `logs/` | CSV logs, created when it runs (not in the repo) |
 
 ### Settings
 
