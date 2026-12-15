@@ -257,7 +257,18 @@ they could not tell what it did.
 
 **Who were the other groups you kibitzed with?** *TODO — add links to their project pages.*
 
-**Summarize the feedback you got from your partners here.** *TODO.*
+**Summarize the feedback you got from your partners here.** I showed the cardboard scanner and
+the two recordings to three classmates (more detail in Part A). The main points:
+
+- They liked the cardboard KITT front.
+- Two of the three didn't know *Knight Rider*, so they couldn't tell what the light was
+  supposed to do.
+- After I showed one of them a *Knight Rider* clip, they said the video itself should explain
+  more about what the scanner is doing.
+- The third person didn't know it either, but liked the effort.
+
+The big takeaway: without the show, the light doesn't explain itself. That's the problem the
+remix below tries to fix, by giving the scanner something to point at.
 
 ## Remix, Update, or Critique the Master
 
