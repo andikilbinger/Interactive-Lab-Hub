@@ -133,7 +133,7 @@ Options I considered for sensing posture:
 
 In v1, the Pi and the IMU sat on my heart-rate chest strap, powered by a USB-C cable, with a USB speaker clipped next to them. The Mini PiTFT showed a side-view stick figure tilting with me, the angle, the status and the share of time upright, and turned red with "SIT UP" when I slouched.
 
-v1 videos: [front view](media/v1_front_view.mp4) · [side view](media/v1_side_view.mp4) · [PiTFT "SIT UP" screen](media/v1_pitft_sit_up.mp4) · [wearing it, 2 min](media/v1_wearing_long.mp4)
+v1 videos: [front view](media/v1_front_view.mp4) · [PiTFT "SIT UP" screen](media/v1_pitft_sit_up.mp4)
 
 Getting onto the Pi from home was the first hurdle: the USB cable to the laptop only supplies power, so I used an Ethernet cable first and then moved the Pi to my home Wi-Fi.
 
