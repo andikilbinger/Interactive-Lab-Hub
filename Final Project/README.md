@@ -229,8 +229,8 @@ Power bank ──USB-C──> Raspberry Pi 5 + Mini PiTFT
 | --- | --- |
 | IMU (LSM6DS3TR-C) | 0x6A |
 | OLED (SSD1306) | 0x3C |
-| Modulino Vibro | 0x38 (from the Dec 7 i2cdetect scan) |
-| Green Qwiic Button | 0x6F (from the Dec 7 i2cdetect scan) |
+| Modulino Vibro | 0x38 |
+| Green Qwiic Button | 0x6F |
 
 OLED wiring from the Qwiic-to-Dupont adapter: black → GND, red → VCC, yellow → SCL, blue → SDA.
 
