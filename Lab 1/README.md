@@ -164,6 +164,9 @@ a hidden operator on a laptop. The operator triggers the states in the table abo
 sleep, wake, monitor, search, lock, pursuit, danger — so the sweep speed and brightness
 change in response to what the actor does, rather than running on a loop.
 
+We used the course's [Tinkerbelle](https://github.com/IRL-CT/tinkerbelle) tool as it was,
+because it was enough for what we needed, so there is no extra code for this lab.
+
 ## Part D. Wizard the Device
 
 Two takes of the wizarded setup were recorded, with one person acting and one person
@@ -330,4 +333,4 @@ bar legible.
 
 **Implementation note.** This needs no new hardware: it is a change to the animation and to
 the wizard's control panel, replacing the `search`/`lock` buttons with a position slider
-plus a hold. *TODO — fork Tinkerbelle, build it, and add the code to this folder.*
+plus a hold. I haven't built this version, so the remix is a design for now.
