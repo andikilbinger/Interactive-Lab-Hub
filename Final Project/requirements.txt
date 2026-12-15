@@ -1,8 +1,9 @@
-# Generated from the code's imports; to be replaced by pip freeze from the Pi's venv.
-adafruit-blinka                     # board, digitalio
-adafruit-circuitpython-lsm6ds       # IMU
-adafruit-circuitpython-ssd1306      # wrist OLED
-adafruit-circuitpython-framebuf     # needed by the SSD1306 driver
-adafruit-circuitpython-rgb-display  # Mini PiTFT (ST7789)
-pillow                              # drawing the screens
-smbus2                              # Modulino Vibro, Qwiic Button, bus scan
+# From pip freeze of the Pi's venv (Lab 4 .venv, Raspberry Pi 5), trimmed to what Back Saver uses.
+Adafruit-Blinka==9.2.0                      # board, digitalio
+adafruit-circuitpython-lsm6ds==4.6.3        # IMU
+adafruit-circuitpython-ssd1306==2.12.24     # wrist OLED
+adafruit-circuitpython-framebuf==1.6.12     # needed by the SSD1306 driver
+adafruit-circuitpython-rgb-display==3.14.6  # Mini PiTFT (ST7789)
+rpi-lgpio==0.6                              # GPIO on the Pi 5 (PiTFT buttons and backlight)
+smbus2==0.4.2                               # Modulino Vibro, Qwiic Button, bus scan
+Pillow==9.4.0                               # drawing the screens (comes with Raspberry Pi OS)

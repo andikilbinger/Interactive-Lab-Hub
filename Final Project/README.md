@@ -238,7 +238,7 @@ Check the bus with `i2cdetect -y 1`; every address above should appear.
 
 ### Software setup (fresh Raspberry Pi OS)
 
-1. Enable I2C (and SPI for the optional PiTFT): `sudo raspi-config` → Interface Options.
+1. Enable I2C (and SPI for the optional PiTFT): `sudo raspi-config` → Interface Options. Install `i2cdetect` with `sudo apt install i2c-tools`; it isn't on a fresh image.
 2. Connect the Pi to your network. The USB-C port on a laptop only supplies power; use Ethernet or Wi-Fi to reach it with `ssh pi@raspberrypi.local`. A VPN on your laptop can block the connection, which makes the Pi look crashed.
 3. Clone this repo and go to `Final Project/`.
 4. Create a virtual environment and install the packages: `python -m venv --system-site-packages ~/venv && source ~/venv/bin/activate && pip install -r requirements.txt`. `run.sh` uses the Lab 4 venv (`~/Interactive-Lab-Hub/Lab 4/.venv`) if it exists, otherwise `~/venv`. `backsaver.service` expects the repo at `/home/pi/Interactive-Lab-Hub` and the Lab 4 venv; edit its `WorkingDirectory` and `ExecStart` lines if yours are elsewhere.
