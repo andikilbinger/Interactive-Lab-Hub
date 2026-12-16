@@ -206,7 +206,10 @@ warm.
 
 ## Part F. Record
 
-*TODO — cut the final 30–60 second video sketch and add it here.*
+The video sketch is the two takes from Part D, 43 seconds together. They are not cut into one video:
+
+- [Take 1 (19 s, tight framing)](IMG_5868_web.mov)
+- [Take 2 (24 s, wide framing)](IMG_5869_web.mov)
 
 Planned structure:
 
