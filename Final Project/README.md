@@ -22,6 +22,7 @@ Back Saver is a wearable that reminds dentists to keep their upper body upright 
 4. [Testing](#4-testing)
 5. [Build it yourself](#5-build-it-yourself)
 6. [Limitations and next steps](#6-limitations-and-next-steps)
+7. [Personal reflections](#7-personal-reflections)
 
 ---
 
@@ -288,3 +289,15 @@ Check the bus with `i2cdetect -y 1`; every address above should appear.
 - **Size and weight.** A Pi 5 and a power bank on the back are bulky for a full workday; a microcontroller would make it far lighter.
 - **Clinical testing.** Testing with dentists or dental students during real or simulated procedures (for example on a phantom head) is the real proof.
 - **Hygiene.** A clinic version needs a wipeable housing.
+
+---
+
+## 7. Personal reflections
+
+**What have you learned or wish you knew at the start of the project?**
+
+I learned to check that the problem is real before building. My first idea, Chairside Signal, turned out unnecessary because the current system in place of just raising the hand works pretty well, so I switched to back pain from awkward working positions, which I know firsthand from dentistry. I also learned that how a wearable sits on the body matters as much as the sensing: moving from a chest strap to a back brace made the readings much better. Testing on classmates early changed the design more than my own planning did. I wish I had started testing sooner and checked that my parts fit together before ordering.
+
+**If you had $1000 to distribute to your team members, how would you distribute it? Why?**
+
+Since I worked solo I think I would just buy some more cool stuff for this and other Pi projects :D
